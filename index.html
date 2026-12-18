@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BandikaPOS</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .card { max-width: 520px; margin: 24px auto; background: #1e293b; padding: 20px; border-radius: 14px; }
+    h1 { margin: 0 0 8px; font-size: 24px; color: #2dd4bf; }
+    p { color: #cbd5e1; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    button { padding: 12px; border: 0; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 600; }
+    .box { margin-top: 16px; padding: 12px; border-radius: 10px; background: #0f172a; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BandikaPOS</h1>
+    <p>Mauzo ya mara moja, bandika-bandua, na stoo ya duka (offline-ready).</p>
+    <div class="grid">
+      <button onclick="showTab('Mauzo')">Mauzo</button>
+      <button onclick="showTab('Bandika-Bandua')">Bandika-Bandua</button>
+      <button onclick="showTab('Stoo')">Stoo</button>
+      <button onclick="showTab('Ripoti')">Ripoti</button>
+    </div>
+    <div class="box" id="status">Hali: Tayari. Chagua sehemu juu.</div>
+  </div>
+  <script>
+    function showTab(name) {
+      document.getElementById('status').textContent = 'Sehemu iliyochaguliwa: ' + name;
+    }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
