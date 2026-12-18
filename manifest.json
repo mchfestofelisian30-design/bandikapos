@@ -1,0 +1,12 @@
+{
+  "name": "BandikaPOS — Mauzo & Bandika-Bandua",
+  "short_name": "BandikaPOS",
+  "description": "Mfumo wa mauzo ya mara moja, bandika-bandua, na stoo ya duka unaofanya kazi offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "lang": "sw"
+}
